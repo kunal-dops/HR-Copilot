@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/Kunal/OneDrive/Desktop/amrita-ai-hr-copilot/backend/**)",
+      "Read(//c/Users/Kunal/OneDrive/Desktop/amrita-ai-hr-copilot/docs/**)",
+      "Bash(python -c \"import fastapi, uvicorn; print\\('fastapi ok'\\)\")",
+      "Bash(python -c ' *)",
+      "Bash(python -c \"from backend.main import app; print\\('APP IMPORT OK'\\); print\\([r.path for r in app.routes if hasattr\\(r,'path'\\)][:30]\\)\")"
+    ]
+  }
+}

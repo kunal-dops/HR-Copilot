@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HR Policy Portal — Admin sign in</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body class="login-shell" data-page="admin-login">
+  <main class="login-card" role="main">
+    <h1>HR Policy Portal</h1>
+    <p class="lede">Administrator sign in</p>
+
+    <div id="feedback" class="feedback" role="alert"></div>
+
+    <form id="login-form" autocomplete="on" novalidate>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="username" required />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required minlength="1" />
+      </div>
+      <div class="checkbox-row">
+        <label>
+          <input type="checkbox" id="remember" />
+          Remember me
+        </label>
+        <a href="#" id="forgot-link">Forgot password?</a>
+      </div>
+      <button class="btn full" type="submit" id="submit-btn">Sign in</button>
+    </form>
+
+    <section id="forgot-panel" hidden style="margin-top:18px;">
+      <hr style="border:0;border-top:1px solid var(--color-border);margin:0 0 14px;" />
+      <p class="lede" style="margin-bottom:10px;">Enter your account email and we'll send a reset link.</p>
+      <form id="forgot-form" novalidate>
+        <div class="field">
+          <label for="forgot-email">Email</label>
+          <input id="forgot-email" name="email" type="email" autocomplete="username" required />
+        </div>
+        <button class="btn full secondary" type="submit">Send reset link</button>
+      </form>
+    </section>
+
+    <p class="login-back"><a href="/">&larr; Back to the public assistant</a></p>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-hr_platform}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-hr_platform}
+      POSTGRES_DB: ${POSTGRES_DB:-hr_platform}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-hr_platform} -d ${POSTGRES_DB:-hr_platform}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    command: >
+      sh -c "alembic -c backend/alembic.ini upgrade head &&
+      uvicorn backend.main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "8000:8000"
+    environment:
+      HR_ENVIRONMENT: ${HR_ENVIRONMENT:-local}
+      HR_SECRET_KEY: ${HR_SECRET_KEY:-replace-this-local-secret}
+      HR_DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-hr_platform}:${POSTGRES_PASSWORD:-hr_platform}@db:5432/${POSTGRES_DB:-hr_platform}
+      HR_REDIS_URL: redis://redis:6379/0
+      HR_CELERY_BROKER_URL: redis://redis:6379/0
+      HR_CELERY_RESULT_BACKEND: redis://redis:6379/1
+      HR_LOG_JSON: ${HR_LOG_JSON:-true}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  celery_worker:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    command: celery -A backend.services.celery_app.celery_app worker --loglevel=INFO
+    environment:
+      HR_ENVIRONMENT: ${HR_ENVIRONMENT:-local}
+      HR_SECRET_KEY: ${HR_SECRET_KEY:-replace-this-local-secret}
+      HR_DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-hr_platform}:${POSTGRES_PASSWORD:-hr_platform}@db:5432/${POSTGRES_DB:-hr_platform}
+      HR_REDIS_URL: redis://redis:6379/0
+      HR_CELERY_BROKER_URL: redis://redis:6379/0
+      HR_CELERY_RESULT_BACKEND: redis://redis:6379/1
+      HR_LOG_JSON: ${HR_LOG_JSON:-true}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  postgres_data:

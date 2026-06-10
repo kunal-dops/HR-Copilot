@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>HR Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body data-page="public-chat" class="chat-app">
+  <div class="chat-layout" id="chat-layout">
+    <!-- Mobile slide-out backdrop -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <!-- Left sidebar: conversations -->
+    <aside class="chat-sidebar" id="chat-sidebar" aria-label="Conversation history">
+      <div class="sidebar-head">
+        <span class="sidebar-brand">
+          <span class="sidebar-brand-mark">HR</span>
+          HR Assistant
+        </span>
+        <button class="icon-ghost sidebar-close" id="sidebar-close" type="button" aria-label="Close sidebar">✕</button>
+      </div>
+
+      <button class="new-chat-btn" id="new-chat-btn" type="button">
+        <span class="new-chat-plus" aria-hidden="true">＋</span>
+        New chat
+      </button>
+
+      <div class="sidebar-search">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          id="session-search"
+          placeholder="Search conversations…"
+          autocomplete="off"
+          aria-label="Search conversations"
+        />
+      </div>
+
+      <nav class="session-list" id="session-list" aria-label="Your conversations">
+        <div class="session-empty">No conversations yet.</div>
+      </nav>
+
+      <div class="sidebar-foot">
+        <a class="admin-link" href="/admin/login">
+          <span aria-hidden="true">🔒</span> Admin login
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main conversation area -->
+    <main class="chat-main" role="main">
+      <header class="chat-topbar">
+        <button class="icon-ghost sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Open conversations">☰</button>
+        <h1 class="chat-topbar-title" id="chat-title">New chat</h1>
+        <button class="icon-ghost new-chat-mobile" id="new-chat-mobile" type="button" aria-label="New chat">＋</button>
+      </header>
+
+      <div class="chat-history" id="chat-history" aria-live="polite">
+        <!-- Welcome screen / messages injected by app.js -->
+      </div>
+
+      <form class="chat-composer" id="chat-form">
+        <div class="composer-inner">
+          <textarea
+            id="chat-input"
+            placeholder="Ask anything about company HR policies…"
+            rows="1"
+            autocomplete="off"
+          ></textarea>
+          <button class="composer-send" type="submit" id="chat-send" aria-label="Send message">
+            <span aria-hidden="true">↑</span>
+          </button>
+        </div>
+        <p class="composer-hint">HR Assistant can make mistakes. Verify important details with HR.</p>
+      </form>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

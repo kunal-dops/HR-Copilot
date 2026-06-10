@@ -1,0 +1,140 @@
+INFO:     Started server process [22360]
+INFO:     Waiting for application startup.
+{"env": "local", "event": "application_started", "level": "info", "timestamp": "2026-06-01T15:30:58.331067Z"}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+{"method": "GET", "path": "/api/v1/health", "status_code": 200, "duration_ms": 3.77, "event": "request_completed", "request_id": "d1322d40-23dd-4a5e-85ed-8a110becb408", "level": "info", "timestamp": "2026-06-01T15:31:16.414718Z"}
+INFO:     127.0.0.1:60893 - "GET /api/v1/health HTTP/1.1" 200 OK
+{"method": "GET", "path": "/openapi.json", "status_code": 200, "duration_ms": 85.18, "event": "request_completed", "request_id": "e66b7215-f660-4bff-a603-6cefdd1537c7", "level": "info", "timestamp": "2026-06-01T15:31:16.571045Z"}
+INFO:     127.0.0.1:60894 - "GET /openapi.json HTTP/1.1" 200 OK
+Loading faiss with AVX2 support.
+Could not load library with AVX2 support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx2'")
+Loading faiss.
+Successfully loaded faiss.
+{"chunks": 52, "event": "vector_store_loaded", "request_id": "2fbeb503-2837-4d50-b615-934c07bbe845", "level": "info", "timestamp": "2026-06-01T15:31:42.023722Z"}
+{"event": "loading_embedding_model", "request_id": "2fbeb503-2837-4d50-b615-934c07bbe845", "level": "info", "timestamp": "2026-06-01T15:31:52.761056Z"}
+No device provided, using cpu
+HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/modules.json "HTTP/1.1 200 OK"
+HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config_sentence_transformers.json "HTTP/1.1 200 OK"
+Loading SentenceTransformer model from sentence-transformers/all-MiniLM-L6-v2.
+HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config_sentence_transformers.json "HTTP/1.1 200 OK"
+HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md "HTTP/1.1 200 OK"
+HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/modules.json "HTTP/1.1 200 OK"
+HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/sentence_bert_config.json "HTTP/1.1 307 Temporary Redirect"
+HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/sentence_bert_config.json "HTTP/1.1 200 OK"
+HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config.json "HTTP/1.1 200 OK"
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|##########| 103/103 [00:00<00:00, 3067.88it/s]
+HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/preprocessor_config.json "HTTP/1.1 404 Not Found"
+HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/video_preprocessor_config.json "HTTP/1.1 404 Not Found"
+HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/preprocessor_config.json "HTTP/1.1 404 Not Found"
+HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer_config.json "HTTP/1.1 200 OK"
+HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config.json "HTTP/1.1 200 OK"
+HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config.json "HTTP/1.1 200 OK"
+HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer_config.json "HTTP/1.1 200 OK"
+HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/1_Pooling%2Fconfig.json "HTTP/1.1 200 OK"
+HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|##########| 1/1 [00:00<00:00,  4.93it/s]Batches: 100%|##########| 1/1 [00:00<00:00,  4.92it/s]
+{"action": "CHAT_QUERY", "actor_id": null, "target": "session:828ada4e-de17-4b24-a39f-b086b284d224", "event": "audit", "request_id": "2fbeb503-2837-4d50-b615-934c07bbe845", "level": "info", "timestamp": "2026-06-01T15:32:03.952262Z"}
+{"method": "POST", "path": "/api/v1/chat/query", "status_code": 200, "duration_ms": 21971.65, "event": "request_completed", "request_id": "2fbeb503-2837-4d50-b615-934c07bbe845", "level": "info", "timestamp": "2026-06-01T15:32:03.958094Z"}
+INFO:     127.0.0.1:60900 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|##########| 1/1 [00:00<00:00, 59.74it/s]
+{"action": "CHAT_QUERY", "actor_id": null, "target": "session:828ada4e-de17-4b24-a39f-b086b284d224", "event": "audit", "request_id": "8aad1f04-5468-4424-bf3a-be70fa129186", "level": "info", "timestamp": "2026-06-01T15:32:04.382969Z"}
+{"method": "POST", "path": "/api/v1/chat/query", "status_code": 200, "duration_ms": 49.23, "event": "request_completed", "request_id": "8aad1f04-5468-4424-bf3a-be70fa129186", "level": "info", "timestamp": "2026-06-01T15:32:04.388891Z"}
+INFO:     127.0.0.1:60904 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+{"method": "GET", "path": "/api/v1/chat/sessions", "status_code": 200, "duration_ms": 8.63, "event": "request_completed", "request_id": "61d04f5a-6f8e-4ad3-a208-06b1cda0530c", "level": "info", "timestamp": "2026-06-01T15:32:04.480917Z"}
+INFO:     127.0.0.1:60905 - "GET /api/v1/chat/sessions?client_id=test-client-1780327901 HTTP/1.1" 200 OK
+{"method": "GET", "path": "/api/v1/chat/sessions/828ada4e-de17-4b24-a39f-b086b284d224", "status_code": 200, "duration_ms": 4.49, "event": "request_completed", "request_id": "0ad67734-3009-4598-af4c-b9810e4fec6b", "level": "info", "timestamp": "2026-06-01T15:32:04.614197Z"}
+INFO:     127.0.0.1:60906 - "GET /api/v1/chat/sessions/828ada4e-de17-4b24-a39f-b086b284d224 HTTP/1.1" 200 OK
+{"method": "PATCH", "path": "/api/v1/chat/sessions/828ada4e-de17-4b24-a39f-b086b284d224", "status_code": 200, "duration_ms": 13.42, "event": "request_completed", "request_id": "819be38e-1531-4374-8490-e9a783589da4", "level": "info", "timestamp": "2026-06-01T15:32:04.740727Z"}
+INFO:     127.0.0.1:60907 - "PATCH /api/v1/chat/sessions/828ada4e-de17-4b24-a39f-b086b284d224 HTTP/1.1" 200 OK
+{"method": "GET", "path": "/api/v1/admin/chat-logs", "status_code": 401, "duration_ms": 2.72, "event": "request_completed", "request_id": "a402c8db-d1f9-4dbe-8e17-50ebfcb0839e", "level": "info", "timestamp": "2026-06-01T15:32:04.866769Z"}
+INFO:     127.0.0.1:60908 - "GET /api/v1/admin/chat-logs HTTP/1.1" 401 Unauthorized
+{"action": "AUTH_LOGIN", "actor_id": "0c3a0823-357f-4b94-9b7e-351e7b218db8", "target": "admin@example.com", "event": "audit", "request_id": "f6f52126-37b6-4430-bad5-2bbaaf536e7a", "level": "info", "timestamp": "2026-06-01T15:32:05.269923Z"}
+{"method": "POST", "path": "/api/v1/auth/login", "status_code": 200, "duration_ms": 288.09, "event": "request_completed", "request_id": "f6f52126-37b6-4430-bad5-2bbaaf536e7a", "level": "info", "timestamp": "2026-06-01T15:32:05.278106Z"}
+INFO:     127.0.0.1:60909 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+{"method": "GET", "path": "/api/v1/admin/chat-logs", "status_code": 200, "duration_ms": 16.61, "event": "request_completed", "request_id": "bbf3d003-f42b-4c75-aad2-1ab5d1962f86", "level": "info", "timestamp": "2026-06-01T15:32:05.366962Z"}
+INFO:     127.0.0.1:60910 - "GET /api/v1/admin/chat-logs?search=casual HTTP/1.1" 200 OK
+{"method": "GET", "path": "/api/v1/admin/dashboard/stats", "status_code": 200, "duration_ms": 14.2, "event": "request_completed", "request_id": "192047aa-e3ca-4187-8f69-341d8e66a986", "level": "info", "timestamp": "2026-06-01T15:32:05.497329Z"}
+INFO:     127.0.0.1:60911 - "GET /api/v1/admin/dashboard/stats HTTP/1.1" 200 OK
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|##########| 1/1 [00:00<00:00, 69.54it/s]
+{"action": "CHAT_QUERY", "actor_id": null, "target": "session:98101a54-1c12-4b17-8f57-1c05ec606f04", "event": "audit", "request_id": "b5637b2e-d4c4-46a0-9dec-7ec4adbcaf80", "level": "info", "timestamp": "2026-06-01T15:33:34.138592Z"}
+{"method": "POST", "path": "/api/v1/chat/query", "status_code": 200, "duration_ms": 42.26, "event": "request_completed", "request_id": "b5637b2e-d4c4-46a0-9dec-7ec4adbcaf80", "level": "info", "timestamp": "2026-06-01T15:33:34.143677Z"}
+INFO:     127.0.0.1:60915 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|##########| 1/1 [00:00<00:00, 122.68it/s]
+{"action": "CHAT_QUERY", "actor_id": null, "target": "session:98101a54-1c12-4b17-8f57-1c05ec606f04", "event": "audit", "request_id": "6764efa5-4c9d-40ca-96aa-83f18a6c8209", "level": "info", "timestamp": "2026-06-01T15:33:34.302107Z"}
+{"method": "POST", "path": "/api/v1/chat/query", "status_code": 200, "duration_ms": 38.75, "event": "request_completed", "request_id": "6764efa5-4c9d-40ca-96aa-83f18a6c8209", "level": "info", "timestamp": "2026-06-01T15:33:34.308127Z"}
+INFO:     127.0.0.1:60916 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+{"method": "GET", "path": "/api/v1/chat/sessions/98101a54-1c12-4b17-8f57-1c05ec606f04", "status_code": 200, "duration_ms": 3.36, "event": "request_completed", "request_id": "7549f81f-3bd7-4ecc-9184-3fcafb71cafa", "level": "info", "timestamp": "2026-06-01T15:33:34.375232Z"}
+INFO:     127.0.0.1:60917 - "GET /api/v1/chat/sessions/98101a54-1c12-4b17-8f57-1c05ec606f04 HTTP/1.1" 200 OK
+{"method": "DELETE", "path": "/api/v1/chat/sessions/98101a54-1c12-4b17-8f57-1c05ec606f04", "status_code": 200, "duration_ms": 8.35, "event": "request_completed", "request_id": "85161866-c56e-41e1-b773-76a95ee32e81", "level": "info", "timestamp": "2026-06-01T15:33:34.503779Z"}
+INFO:     127.0.0.1:60918 - "DELETE /api/v1/chat/sessions/98101a54-1c12-4b17-8f57-1c05ec606f04 HTTP/1.1" 200 OK
+{"method": "GET", "path": "/api/v1/chat/sessions/98101a54-1c12-4b17-8f57-1c05ec606f04", "status_code": 404, "duration_ms": 2.05, "event": "request_completed", "request_id": "732ff92b-57ed-4a9d-8666-8a2bf0964f18", "level": "info", "timestamp": "2026-06-01T15:33:34.577677Z"}
+INFO:     127.0.0.1:60919 - "GET /api/v1/chat/sessions/98101a54-1c12-4b17-8f57-1c05ec606f04 HTTP/1.1" 404 Not Found
+{"method": "GET", "path": "/", "status_code": 200, "duration_ms": 94.36, "event": "request_completed", "request_id": "870942f0-39d6-4408-8d98-0323595277f3", "level": "info", "timestamp": "2026-06-01T15:33:34.731552Z"}
+INFO:     127.0.0.1:60920 - "GET / HTTP/1.1" 200 OK
+{"method": "GET", "path": "/chat", "status_code": 200, "duration_ms": 1.59, "event": "request_completed", "request_id": "cd1f3043-5ca1-4b2b-8d5c-184e461845a0", "level": "info", "timestamp": "2026-06-01T15:33:34.803892Z"}
+INFO:     127.0.0.1:60921 - "GET /chat HTTP/1.1" 200 OK
+{"method": "GET", "path": "/admin/login", "status_code": 200, "duration_ms": 1.05, "event": "request_completed", "request_id": "f26680c0-180d-4110-aee3-aa4e425e0b19", "level": "info", "timestamp": "2026-06-01T15:33:34.876396Z"}
+INFO:     127.0.0.1:60922 - "GET /admin/login HTTP/1.1" 200 OK
+{"method": "GET", "path": "/admin/dashboard", "status_code": 200, "duration_ms": 1.49, "event": "request_completed", "request_id": "c0657a6e-e75f-4115-87e8-f7a06e57db16", "level": "info", "timestamp": "2026-06-01T15:33:34.945933Z"}
+INFO:     127.0.0.1:60923 - "GET /admin/dashboard HTTP/1.1" 200 OK
+{"method": "GET", "path": "/admin/chat-history", "status_code": 200, "duration_ms": 1.08, "event": "request_completed", "request_id": "bfe061a1-8b2b-4df0-9e68-fb95616ee320", "level": "info", "timestamp": "2026-06-01T15:33:35.016136Z"}
+INFO:     127.0.0.1:60924 - "GET /admin/chat-history HTTP/1.1" 200 OK
+{"method": "GET", "path": "/admin/documents", "status_code": 200, "duration_ms": 1.36, "event": "request_completed", "request_id": "1cc64d84-4c07-4e3d-a641-fa70b36142e2", "level": "info", "timestamp": "2026-06-01T15:33:35.076207Z"}
+INFO:     127.0.0.1:60925 - "GET /admin/documents HTTP/1.1" 200 OK
+{"method": "GET", "path": "/admin/upload", "status_code": 200, "duration_ms": 0.96, "event": "request_completed", "request_id": "5e95f782-24c7-4f15-881b-0686343e0b66", "level": "info", "timestamp": "2026-06-01T15:33:35.132867Z"}
+INFO:     127.0.0.1:60926 - "GET /admin/upload HTTP/1.1" 200 OK
+{"method": "GET", "path": "/admin/settings", "status_code": 200, "duration_ms": 0.97, "event": "request_completed", "request_id": "0c40a8f1-9665-4826-a216-1a110a47c5ce", "level": "info", "timestamp": "2026-06-01T15:33:35.199546Z"}
+INFO:     127.0.0.1:60927 - "GET /admin/settings HTTP/1.1" 200 OK
+{"method": "GET", "path": "/", "status_code": 200, "duration_ms": 1.23, "event": "request_completed", "request_id": "8bbda419-ec39-4303-8f72-b0671c9ba62a", "level": "info", "timestamp": "2026-06-01T15:33:35.265331Z"}
+INFO:     127.0.0.1:60928 - "GET / HTTP/1.1" 200 OK
+{"method": "GET", "path": "/chat", "status_code": 200, "duration_ms": 1.21, "event": "request_completed", "request_id": "e36f7c88-3c99-45b4-993c-c0a3718cfba5", "level": "info", "timestamp": "2026-06-01T15:33:35.385352Z"}
+INFO:     127.0.0.1:60929 - "GET /chat HTTP/1.1" 200 OK
+{"method": "GET", "path": "/chat", "status_code": 200, "duration_ms": 1.39, "event": "request_completed", "request_id": "5be53b4d-4439-465c-99aa-e0086b730e75", "level": "info", "timestamp": "2026-06-01T15:35:13.634437Z"}
+INFO:     127.0.0.1:57389 - "GET /chat HTTP/1.1" 200 OK
+{"method": "GET", "path": "/admin/login", "status_code": 200, "duration_ms": 1.74, "event": "request_completed", "request_id": "ee0211aa-2a7d-4c94-a295-d1897adff526", "level": "info", "timestamp": "2026-06-01T15:35:13.916384Z"}
+INFO:     127.0.0.1:57389 - "GET /admin/login HTTP/1.1" 200 OK
+{"method": "GET", "path": "/static/styles.css", "status_code": 200, "duration_ms": 6.16, "event": "request_completed", "request_id": "98e09d73-a181-4856-948c-e4bed9ca441e", "level": "info", "timestamp": "2026-06-01T15:35:14.056774Z"}
+INFO:     127.0.0.1:57389 - "GET /static/styles.css HTTP/1.1" 200 OK
+{"method": "GET", "path": "/static/app.js", "status_code": 200, "duration_ms": 6.85, "event": "request_completed", "request_id": "6480d91f-7ad6-435f-9876-0e213d4ef21b", "level": "info", "timestamp": "2026-06-01T15:35:14.057786Z"}
+INFO:     127.0.0.1:49295 - "GET /static/app.js HTTP/1.1" 200 OK
+{"method": "GET", "path": "/api/v1/auth/me", "status_code": 401, "duration_ms": 2.64, "event": "request_completed", "request_id": "31435ebe-ff35-4066-9140-d118d2a573d0", "level": "info", "timestamp": "2026-06-01T15:35:14.077259Z"}
+INFO:     127.0.0.1:49295 - "GET /api/v1/auth/me HTTP/1.1" 401 Unauthorized
+{"method": "GET", "path": "/api/v1/chat/sessions", "status_code": 200, "duration_ms": 2.88, "event": "request_completed", "request_id": "1ddfc61f-5ede-4b6a-b08c-ed071cd40182", "level": "info", "timestamp": "2026-06-01T15:35:14.083651Z"}
+INFO:     127.0.0.1:49295 - "GET /api/v1/chat/sessions?client_id=0463d01d-6303-4f5c-aec6-b7522afddf6c HTTP/1.1" 200 OK
+{"method": "GET", "path": "/api/v1/auth/me", "status_code": 401, "duration_ms": 2.63, "event": "request_completed", "request_id": "6897829b-aa45-4f2e-9e16-e89aad438cd7", "level": "info", "timestamp": "2026-06-01T15:35:26.286722Z"}
+INFO:     127.0.0.1:54307 - "GET /api/v1/auth/me HTTP/1.1" 401 Unauthorized
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|##########| 1/1 [00:00<00:00, 49.06it/s]
+{"action": "CHAT_QUERY", "actor_id": null, "target": "session:82edad52-9d59-4397-a133-f23c94af145d", "event": "audit", "request_id": "b64411c4-3236-48e2-bf98-1ff14bca222f", "level": "info", "timestamp": "2026-06-01T15:35:41.942376Z"}
+{"method": "POST", "path": "/api/v1/chat/query", "status_code": 200, "duration_ms": 50.8, "event": "request_completed", "request_id": "b64411c4-3236-48e2-bf98-1ff14bca222f", "level": "info", "timestamp": "2026-06-01T15:35:41.947877Z"}
+INFO:     127.0.0.1:53746 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+{"method": "GET", "path": "/api/v1/chat/sessions", "status_code": 200, "duration_ms": 4.23, "event": "request_completed", "request_id": "3155ffd4-14a0-49ba-9d75-d3e1ea3a9dd5", "level": "info", "timestamp": "2026-06-01T15:35:41.967645Z"}
+INFO:     127.0.0.1:53746 - "GET /api/v1/chat/sessions?client_id=0463d01d-6303-4f5c-aec6-b7522afddf6c HTTP/1.1" 200 OK
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|##########| 1/1 [00:00<00:00, 64.50it/s]
+{"action": "CHAT_QUERY", "actor_id": null, "target": "session:82edad52-9d59-4397-a133-f23c94af145d", "event": "audit", "request_id": "f4be740c-a314-4019-bfe8-7f6347689a79", "level": "info", "timestamp": "2026-06-01T15:35:52.404968Z"}
+{"method": "POST", "path": "/api/v1/chat/query", "status_code": 200, "duration_ms": 42.89, "event": "request_completed", "request_id": "f4be740c-a314-4019-bfe8-7f6347689a79", "level": "info", "timestamp": "2026-06-01T15:35:52.410078Z"}
+INFO:     127.0.0.1:54789 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+{"method": "GET", "path": "/api/v1/chat/sessions", "status_code": 200, "duration_ms": 4.39, "event": "request_completed", "request_id": "b2070be3-3367-4078-a799-15cb8cd2f20c", "level": "info", "timestamp": "2026-06-01T15:35:52.422063Z"}
+INFO:     127.0.0.1:54789 - "GET /api/v1/chat/sessions?client_id=0463d01d-6303-4f5c-aec6-b7522afddf6c HTTP/1.1" 200 OK
+{"method": "DELETE", "path": "/api/v1/chat/sessions/82edad52-9d59-4397-a133-f23c94af145d", "status_code": 200, "duration_ms": 13.39, "event": "request_completed", "request_id": "dd0412e8-e18e-45c3-907b-330c959e4985", "level": "info", "timestamp": "2026-06-01T15:36:09.177238Z"}
+INFO:     127.0.0.1:55654 - "DELETE /api/v1/chat/sessions/82edad52-9d59-4397-a133-f23c94af145d HTTP/1.1" 200 OK
+{"method": "GET", "path": "/api/v1/chat/sessions", "status_code": 200, "duration_ms": 3.0, "event": "request_completed", "request_id": "915b634f-78b5-4580-a881-fdd6a94bdd16", "level": "info", "timestamp": "2026-06-01T15:36:09.184844Z"}
+INFO:     127.0.0.1:55654 - "GET /api/v1/chat/sessions?client_id=0463d01d-6303-4f5c-aec6-b7522afddf6c HTTP/1.1" 200 OK

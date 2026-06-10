@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HR Policy Portal — Admin</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body data-page="admin">
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand">HR Policy Portal</div>
+      <nav class="nav" id="nav">
+        <button data-view="dashboard" class="active">Dashboard</button>
+        <button data-view="documents">Documents</button>
+        <button data-view="upload">Upload Files</button>
+        <button data-view="chat-history">Chat History</button>
+        <button data-view="audit">Activity Logs</button>
+        <button data-view="settings">Settings</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-email" id="user-email">—</div>
+        <button class="btn ghost" id="logout-btn" style="color:inherit;width:100%;">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+      <!-- Dashboard view -->
+      <section id="view-dashboard" class="view">
+        <header class="page-header">
+          <div>
+            <h1>Dashboard</h1>
+            <div class="subtle">Knowledge base health at a glance.</div>
+          </div>
+          <button class="btn secondary" id="refresh-dashboard">Refresh</button>
+        </header>
+        <div class="stat-grid" id="stat-grid"></div>
+        <div class="card">
+          <h2 style="margin:0 0 14px;font-size:15px;">Recent uploads</h2>
+          <div id="recent-uploads"></div>
+        </div>
+      </section>
+
+      <!-- Documents view -->
+      <section id="view-documents" class="view" hidden>
+        <header class="page-header">
+          <div>
+            <h1>Documents</h1>
+            <div class="subtle">Manage the policy corpus that powers the chatbot.</div>
+          </div>
+        </header>
+        <div class="toolbar">
+          <input type="search" id="documents-search" placeholder="Search by title…" />
+          <select id="documents-mime">
+            <option value="">All file types</option>
+            <option value="application/pdf">PDF</option>
+            <option value="application/vnd.openxmlformats-officedocument.wordprocessingml.document">DOCX</option>
+            <option value="application/msword">DOC</option>
+            <option value="text/plain">Plain text</option>
+          </select>
+          <select id="documents-status">
+            <option value="">All statuses</option>
+            <option value="INDEXED">Indexed</option>
+            <option value="PROCESSING">Processing</option>
+            <option value="FAILED">Failed</option>
+            <option value="PENDING">Pending</option>
+          </select>
+          <span style="flex:1"></span>
+          <button class="btn" id="open-upload">Upload</button>
+        </div>
+        <div class="table-wrapper">
+          <table aria-live="polite">
+            <thead>
+              <tr>
+                <th>File name</th>
+                <th>Type</th>
+                <th>Upload date</th>
+                <th>Uploaded by</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="documents-tbody">
+              <tr><td colspan="6" class="empty-state">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span id="documents-count">0 documents</span>
+          <div class="pages">
+            <button id="documents-prev" disabled>Previous</button>
+            <button id="documents-next" disabled>Next</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Upload view -->
+      <section id="view-upload" class="view" hidden>
+        <header class="page-header">
+          <div>
+            <h1>Upload files</h1>
+            <div class="subtle">PDF, DOC, DOCX, or TXT up to 25&nbsp;MB. Up to 10 files at a time.</div>
+          </div>
+        </header>
+        <div class="card">
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop files here or press Enter to choose">
+            <strong>Drop files here</strong>
+            <div>or <a href="#" id="browse-link">browse your computer</a></div>
+            <input id="file-input" type="file" multiple accept="application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword,text/plain,.pdf,.docx,.doc,.txt" />
+          </div>
+          <div id="upload-list" style="margin-top:18px;"></div>
+        </div>
+      </section>
+
+      <!-- Chat history (monitoring) view -->
+      <section id="view-chat-history" class="view" hidden>
+        <header class="page-header">
+          <div>
+            <h1>Chat history</h1>
+            <div class="subtle">Monitor public conversations — questions, AI responses, and sources used.</div>
+          </div>
+        </header>
+        <div class="toolbar">
+          <input type="search" id="chatlog-search" placeholder="Search question or answer…" />
+          <input type="text" id="chatlog-session" placeholder="Session ID" />
+          <label class="date-field">From <input type="date" id="chatlog-from" /></label>
+          <label class="date-field">To <input type="date" id="chatlog-to" /></label>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>When</th>
+                <th>Session</th>
+                <th>Question</th>
+                <th>AI response</th>
+                <th>Sources</th>
+              </tr>
+            </thead>
+            <tbody id="chatlog-tbody">
+              <tr><td colspan="5" class="empty-state">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span id="chatlog-count">0 messages</span>
+          <div class="pages">
+            <button id="chatlog-prev" disabled>Previous</button>
+            <button id="chatlog-next" disabled>Next</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Audit view -->
+      <section id="view-audit" class="view" hidden>
+        <header class="page-header">
+          <div>
+            <h1>Activity logs</h1>
+            <div class="subtle">A timeline of admin actions and chat usage.</div>
+          </div>
+        </header>
+        <div class="toolbar">
+          <select id="audit-action">
+            <option value="">All actions</option>
+            <option value="AUTH_LOGIN">Logins</option>
+            <option value="DOCUMENT_UPLOAD">Document uploads</option>
+            <option value="DOCUMENT_DELETE">Document deletes</option>
+            <option value="DOCUMENT_REPROCESS">Document reprocess</option>
+            <option value="CHAT_QUERY">Chat queries</option>
+            <option value="AUTH_PASSWORD_RESET">Password resets</option>
+          </select>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>When</th>
+                <th>Actor</th>
+                <th>Action</th>
+                <th>Target</th>
+                <th>IP</th>
+              </tr>
+            </thead>
+            <tbody id="audit-tbody">
+              <tr><td colspan="5" class="empty-state">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span id="audit-count">0 events</span>
+          <div class="pages">
+            <button id="audit-prev" disabled>Previous</button>
+            <button id="audit-next" disabled>Next</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings view -->
+      <section id="view-settings" class="view" hidden>
+        <header class="page-header">
+          <div>
+            <h1>Settings</h1>
+            <div class="subtle">Update your password or sign out.</div>
+          </div>
+        </header>
+        <div class="card" style="max-width:520px;">
+          <h2 style="margin:0 0 6px;font-size:15px;">Change password</h2>
+          <p class="subtle" style="margin:0 0 18px;">Minimum 10 characters, mix of letters, digits, and a symbol.</p>
+          <form id="password-form">
+            <div class="field">
+              <label for="current-password">Current password</label>
+              <input id="current-password" type="password" autocomplete="current-password" required />
+            </div>
+            <div class="field">
+              <label for="new-password">New password</label>
+              <input id="new-password" type="password" autocomplete="new-password" required minlength="10" />
+            </div>
+            <div id="password-feedback" class="feedback"></div>
+            <button class="btn" type="submit">Update password</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
